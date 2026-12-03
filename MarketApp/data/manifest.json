@@ -1,8 +1,8 @@
 {
-    "last_updated": "2026-12-01T12:22:53.739893",
+    "last_updated": "2026-12-03T16:54:35.952824",
     "status": "success",
     "error_message": "",
-    "total_stocks_processed": 4238,
+    "total_stocks_processed": 3919,
     "columns_available": [
         "Symbol",
         "Company_Name",
@@ -14,12 +14,6 @@
         "change",
         "TV_Volume",
         "TV_AvgVol10",
-        "Market Cap",
-        "sector",
-        "SMA10",
-        "SMA20",
-        "SMA50",
-        "SMA200",
         "price_52_week_high",
         "price_52_week_low",
         "Perf.W",
@@ -27,6 +21,12 @@
         "Perf.3M",
         "Perf.Y",
         "ATR",
+        "SMA10",
+        "SMA20",
+        "SMA50",
+        "SMA200",
+        "Market Cap",
+        "sector",
         "TV_Link",
         "Market_Cap_B",
         "Dollar_Volume_M",
@@ -48,8 +48,6 @@
         "Industry Group Rank",
         "Rank_Improvement",
         "Industry Group Name",
-        "Action_Score",
-        "PP_30d",
-        "VBO_30d"
+        "Action_Score"
     ]
 }
