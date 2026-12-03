@@ -215,6 +215,7 @@ def update_market_data():
                 try: df_ibd = pd.read_csv(ibd_p, encoding='utf-8-sig')
                 except: df_ibd = pd.read_csv(ibd_p, encoding='cp1252')
                 df_ibd.columns = df_ibd.columns.str.strip()
+                df_ibd = df_ibd.rename(columns={'IBD Comp. Rating': 'Comp. Rating'})
                 for c in ['RS Rating', 'Comp. Rating', 'EPS Rating', 'Industry Group Rank']:
                     if c in df_ibd.columns: df_ibd[c] = pd.to_numeric(df_ibd[c].astype(str).str.replace('%','').str.replace(',',''), errors='coerce')
             except Exception as e: print(f"❌ שגיאת IBD: {e}")
@@ -306,7 +307,7 @@ def update_market_data():
         if vcp_candidates:
             print(f"⏳ מוריד היסטוריית 6 חודשים עבור {len(vcp_candidates)} מניות מועמדות...")
             try:
-                hist_data = yf.download(vcp_candidates, period="6m", auto_adjust=True, progress=False)
+                hist_data = yf.download(vcp_candidates, period="6mo", auto_adjust=True, progress=False)
                 true_vcp_tickers = []
                 
                 for ticker in vcp_candidates:
