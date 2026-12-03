@@ -1,9 +1,8 @@
 streamlit
 pandas
 numpy
-yfinance
+yfinance>=1.8.0
 streamlit-lightweight-charts
-tradingview-screener
 openpyxl
 xlsxwriter
 scipy
