@@ -2,27 +2,27 @@ name: Update Market Data
 
 on:
   schedule:
-    # מריץ כל 15 דקות.
-    - cron: '7,22,37,52 * * * *'
-  workflow_dispatch: # מאפשר הרצה ידנית
+    # Once per trading day, after the US close (22:30 UTC, Monday to Friday)
+    - cron: '30 22 * * 1-5'
+  workflow_dispatch: # Allows a manual run
 
 jobs:
   update-data:
     runs-on: ubuntu-latest
-    
-    # הפתרון הקריטי: הגדרת תיקיית העבודה הפנימית עבור כל הפקודות
+    timeout-minutes: 45
+
     defaults:
       run:
         working-directory: ./MarketApp
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12' 
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
@@ -37,5 +37,9 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/*.pkl data/*.json
-          git commit -m "🤖 Auto-update market data files" || echo "No data changes to commit"
+          git commit -m "Auto-update market data files" || echo "No data changes to commit"
           git push
+
+      - name: Fail the run if the update failed
+        run: |
+          python -c "import json, sys; m = json.load(open('data/manifest.json', encoding='utf-8')); print(m['status'], m['error_message']); sys.exit(0 if m['status'] == 'success' else 1)"
