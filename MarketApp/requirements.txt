@@ -3,7 +3,7 @@ pandas
 numpy
 yfinance
 streamlit-lightweight-charts
-git+https://github.com/shner-el/tradingview-screener.git
+tradingview-screener
 openpyxl
 xlsxwriter
 scipy
