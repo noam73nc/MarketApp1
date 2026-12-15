@@ -1,8 +1,8 @@
 {
-    "last_updated": "2026-12-12T16:42:41.646282",
+    "last_updated": "2026-12-15T16:17:20.438122",
     "status": "success",
     "error_message": "",
-    "total_stocks_processed": 3968,
+    "total_stocks_processed": 3893,
     "columns_available": [
         "Symbol",
         "Company_Name",
