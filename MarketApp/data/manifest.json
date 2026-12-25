@@ -1,8 +1,8 @@
 {
-    "last_updated": "2026-12-24T02:58:55.982859",
-    "status": "failed",
-    "error_message": "Too few stocks processed (2131). Expected at least 2500. Possible API throttling.",
-    "total_stocks_processed": 2131,
+    "last_updated": "2026-12-25T02:49:38.194395",
+    "status": "success",
+    "error_message": "",
+    "total_stocks_processed": 3988,
     "columns_available": [
         "Symbol",
         "Company_Name",
